@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #fec89a;
+            --accent: #c44569;
+            --bg-dark: #2d132c;
+            --bg-light: #fff5f8;
+            --text-dark: #2d132c;
+            --text-light: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #4a1942 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+
+        .particle:nth-child(2n) {
+            background: var(--secondary);
+            animation-duration: 15s;
+        }
+
+        .particle:nth-child(3n) {
+            animation-duration: 25s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            z-index: 2;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 107, 157, 0.8));
+            }
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero .name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(20px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Message Section */
+        .message-section {
+            position: relative;
+            padding: 5rem 2rem;
+            background: linear-gradient(to bottom, transparent, rgba(255, 245, 248, 0.05));
+            z-index: 2;
+        }
+
+        .message-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .message-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .message-container p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Photo Gallery */
+        .gallery-section {
+            position: relative;
+            padding: 5rem 2rem;
+            z-index: 2;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, rgba(45, 19, 44, 0.9), rgba(74, 25, 66, 0.9));
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: fadeInUp 0.6s ease-out both;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .photo-card:nth-child(1) { animation-delay: 0.1s; }
+        .photo-card:nth-child(2) { animation-delay: 0.2s; }
+        .photo-card:nth-child(3) { animation-delay: 0.3s; }
+        .photo-card:nth-child(4) { animation-delay: 0.4s; }
+        .photo-card:nth-child(5) { animation-delay: 0.5s; }
+        .photo-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .photo-card:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.8), rgba(196, 69, 105, 0.8));
+        }
+
+        .photo-placeholder p {
+            font-size: 1rem;
+            margin-top: 1rem;
+            font-weight: 300;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-card:hover .photo-caption {
+            opacity: 1;
+        }
+
+        /* Wishes Section */
+        .wishes-section {
+            position: relative;
+            padding: 5rem 2rem;
+            z-index: 2;
+        }
+
+        .wishes-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .wishes-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .wish-card p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            padding: 3rem 2rem;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .footer p {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        .hearts {
+            font-size: 2rem;
+            margin: 1rem 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .message-container,
+            .wish-card {
+                padding: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+            
+            .photo-card {
+                aspect-ratio: 3/4;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Happy Birthday!</h1>
+            <p class="subtitle">Selamat Ulang Tahun untuk</p>
+            <p class="name">Najwa Faizatunnisa Al-Auza'i</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="message-section">
+        <div class="message-container">
+            <h2>Pesan Spesial Untukmu</h2>
+            <p>
+               Hai Najwa Faizatunnisa Al-Auza'i  Selamat ulang tahun panjang umur sehat selalu LULUS TEPAT WAKTU !!. 
+            Terima kasih atas kebersamaan di KKN. terimakasih udah memberi pengalaman yang positif dan berkesan.
+            </p>
+            <p>
+                 Semoga tahun ini membawa lebih banyak kebahagiaan, kesuksesan, dan momen-momen indah yang akan kita kenang bersama. 
+        
+            </p>
+            <p>
+                SORY GABISA RANGKAI KATA KATA! 🌟
+            </p>
+            <P>
+                JANGAN ASING YA!
+            </P>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="gallery-section">
+        <h2 class="gallery-title">Keluarga Besar Kita</h2>
+        <div class="gallery-grid">
+            <div class="photo-card">
+                <div class="photo-placeholder">
+                    <img src="gambar/gambar1.JPG" alt="" srcset="">
+                    <p>Foto 1</p>
+                </div>
+                <div class="photo-caption">Keluarga Besar Kita</div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder">
+                    <img src="gambar/gambar2.JPG" alt="" srcset="">
+                    <p>Foto 2</p>
+                </div>
+                <div class="photo-caption">Kurang Satu Abang</div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder">
+                    <img src="gambar/gambar6.png" alt="" srcset="">
+                    <p>Foto 3</p>
+                </div>
+                <div class="photo-caption">Proker Doneeee</div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder">
+                    <img src="gambar/gambar4.jpeg" alt="" srcset="">
+                    <p>Foto 4</p>
+                </div>
+                <div class="photo-caption">Hasil Karya Berdua</div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder">
+                    <img src="gambar/gambar3.png" alt="" srcset="">
+                    <p>Foto 5</p>
+                </div>
+                <div class="photo-caption">Foto Berdua Paling Lucu Kayanya Ini nihh</div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder">
+                    <img src="gambar/gambar6.JPG" alt="" srcset="">
+                    <p>Foto 6</p>
+                </div>
+                <div class="photo-caption">Friendship goals</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wishes Section -->
+    <section class="wishes-section">
+        <div class="wishes-container">
+            <h2>Harapan Terbaik</h2>
+            <div class="wish-card">
+                <p>
+                    "Semoga setiap langkahmu selalu dipenuhi kebahagiaan, setiap mimpimu menjadi kenyataan, 
+                    dan persahabatan kita terus terjalin sampai tua nanti. Selamat ulang tahun, najepaa! 
+                    Terima kasih sudah menjadi bagian penting di KKN 23 PUSPAMUKTI."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="hearts">💖✨🎂✨💖</div>
+        <p>Dibuat Sebagai Kenang Kenangan KKN</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">© 2026 - Untuk Najeepa</p>
+    </footer>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scroll
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.querySelector('.message-section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        // Add parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - (scrolled / 800);
+            }
+        });
+    </script>
+</body>
+</html>
